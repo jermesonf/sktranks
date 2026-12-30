@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de Privacidade | SKTRANKS</title>
+  <link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/favicon.png">
+  <script>
+    let t; try { t = localStorage.getItem('tema') } catch {}
+    document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+  </script>
+  <style>
+    body { max-width:760px; line-height:1.65 }
+    .topo { display:block; text-align:center }
+    h1 { text-align:center; font-size:clamp(1.6rem, 6vw, 2.4rem); line-height:1.2; margin:16px 0 4px }
+    .sub { text-align:center; color:var(--suave); margin:0 0 28px }
+    .cartao { background:var(--barra); border-left:6px solid #53a100; border-radius:12px; padding:4px 22px; margin-bottom:16px; transition:transform .25s, box-shadow .25s; animation:entrar .5s both }
+    .cartao:nth-of-type(2) { animation-delay:.08s; border-color:#0b4ea2 }
+    .cartao:nth-of-type(3) { animation-delay:.16s; border-color:#f2d600 }
+    .cartao:nth-of-type(4) { animation-delay:.24s }
+    .cartao h2 { font-size:1.2rem; border:0; margin:14px 0 4px }
+    .cartao a { color:inherit; font-weight:700 }
+    .voltar { display:block; width:max-content; margin:28px auto; padding:10px 24px; border:2px solid; border-radius:999px; color:inherit; font-weight:700; text-decoration:none; transition:background .2s, color .2s }
+    .voltar:hover, .voltar:focus-visible { background:var(--texto); color:var(--fundo) }
+    @media (hover:hover) { .cartao:hover { transform:translateY(-3px); box-shadow:0 8px 20px #0003 } }
+    @keyframes entrar { from { opacity:0; translate:0 14px } }
+    @media (prefers-reduced-motion:reduce) { .cartao { animation:none; transition:none } }
+  </style>
+</head>
+<body>
+  <a class="topo" href="./"><img class="logo claro" src="assets/logo.png" alt="SKTRANKS"><img class="logo escuro" src="assets/logo-escuro.png" alt="SKTRANKS"></a>
+  <main>
+  <h1>Política de Privacidade</h1>
+  <p class="sub">Simples e direto: o que o Sktranks Site acessa e por quê.</p>
+  <p>O "Sktranks Site" é uma ferramenta de uso interno da crew SKTRANKS. Ela publica no canal da crew no YouTube os vídeos colocados numa pasta do Google Drive da própria crew.</p>
+  <section class="cartao">
+    <h2>Dados acessados</h2>
+    <p>Com a autorização do responsável, a ferramenta acessa o Google Drive para ler e mover os vídeos a publicar, e o YouTube para identificar o canal e enviar os vídeos. O acesso ao Google Drive não é usado para outros arquivos.</p>
+  </section>
+  <section class="cartao">
+    <h2>Uso e compartilhamento</h2>
+    <p>Os dados servem somente para publicar os vídeos no canal e neste site. Não são vendidos nem usados para publicidade. O processamento acontece no GitHub Actions, e as credenciais ficam guardadas como segredos no GitHub.</p>
+  </section>
+  <section class="cartao">
+    <h2>Visitantes do site</h2>
+    <p>O site não pede cadastro. Ele guarda no seu navegador apenas a preferência de tema claro ou escuro. Os players do YouTube e do Google Drive seguem as políticas do Google.</p>
+  </section>
+  <section class="cartao">
+    <h2>Revogação e contato</h2>
+    <p>O acesso pode ser removido em <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Contato pelo canal <a href="https://youtube.com/@sktranks">@sktranks</a> no YouTube.</p>
+  </section>
+  <a class="voltar" href="./">← Voltar ao site</a>
+  </main>
+  <footer style="text-align:center;color:var(--suave)">© SKTRANKS</footer>
+</body>
+</html>
