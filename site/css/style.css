@@ -51,3 +51,15 @@ figcaption span { transition:transform .2s }
 }
 a:focus-visible, button:focus-visible { outline:2px solid; outline-offset:3px }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important } }
+
+.icone[href=""] { display:none }
+#sobre { text-align:center }
+#sobre p { margin-inline:auto }
+.mascote { max-width:60%; height:auto; border-radius:50%; background:#f2f2f2; transition:transform .5s }
+footer { margin-top:48px; padding:16px; border-top:1px solid var(--barra); text-align:center; color:var(--suave) }
+@media (hover:hover) {
+  .insta:hover { color:#d62976 }
+  .email:hover { color:#1a73e8 }
+  .mascote:hover { transform:rotate(12deg) scale(1.05) }
+}
+@media (max-width:480px) { nav { justify-content:center; gap:4px } .yt { margin-left:0 } nav a:not(.icone) { margin-inline:8px; font-size:1.1rem } }
