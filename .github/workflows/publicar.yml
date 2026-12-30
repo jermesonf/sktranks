@@ -1,0 +1,29 @@
+name: Publicar site
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'   # a cada 6 horas
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - run: node scripts/buscar-videos.mjs
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
