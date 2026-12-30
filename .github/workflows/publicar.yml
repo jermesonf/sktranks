@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 */6 * * *'   # a cada 6 horas
+    - cron: '*/15 * * * *'   # a cada 15 minutos
   workflow_dispatch:
 permissions:
   contents: read
