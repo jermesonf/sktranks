@@ -35,7 +35,7 @@ function card(v) {
   const botao = el('button', { className: 'player', ariaLabel: 'Assistir ' + v.titulo },
     el('img', { src: v.capa, alt: '', loading: 'lazy' }));
   botao.onclick = () => botao.replaceWith(el('iframe', {
-    className: 'player', src: v.player, title: v.titulo,
+    className: 'player', src: v.player.replace('www.youtube.com/', 'www.youtube-nocookie.com/'), title: v.titulo,
     allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', allowFullscreen: true,
   }));
   const data = new Date(v.data).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' }).replaceAll('/', '-');
@@ -54,10 +54,12 @@ function desenhar() {
   if (!lista.length) return alvo.append(el('p', { textContent: termo ? 'Nenhum vídeo com esse nome.' : 'Nenhum vídeo publicado ainda.' }));
   if (termo) return alvo.append(...secao('Resultados', lista));
 
-  // NEWS = 2 mais recentes; o resto é agrupado por mês
-  alvo.append(...secao('NEWS', lista.slice(0, 2)));
+  // NEWS = tudo dos 7 dias até o vídeo mais novo; o resto é agrupado por mês
+  const limite = new Date(lista[0].data) - 7 * 864e5;
+  const novo = (v) => new Date(v.data) > limite;
+  alvo.append(...secao('NEWS', lista.filter(novo)));
   const meses = {};
-  for (const v of lista.slice(2)) {
+  for (const v of lista.filter((v) => !novo(v))) {
     const mes = new Date(v.data).toLocaleDateString('pt-BR', { month: 'long', year: 'numeric', timeZone: 'America/Sao_Paulo' });
     (meses[mes[0].toUpperCase() + mes.slice(1)] ||= []).push(v);
   }
@@ -78,4 +80,17 @@ $('#lupa').onclick = () => {
   busca.hidden = !abrir;
   if (abrir) busca.focus();
   else { busca.value = ''; desenhar(); }
+};
+
+// Ano do rodapé e botão de voltar ao topo
+$('#ano').textContent = new Date().getFullYear();
+addEventListener('scroll', () => $('#topo').classList.toggle('visivel', scrollY > 250), { passive: true });
+$('#topo').onclick = () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+
+// Clicar na logo volta para Mídia e recarrega a página
+$('header a').onclick = (e) => {
+  e.preventDefault();
+  history.replaceState(null, '', location.pathname);
+  scrollTo(0, 0);
+  location.reload();
 };

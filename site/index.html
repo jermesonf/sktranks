@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SKTRANKS | Vídeos de skate</title>
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
   <script>
     let t; try { t = localStorage.getItem('tema') } catch {}
     document.documentElement.dataset.tema = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
@@ -32,11 +32,22 @@
     </section>
     <section id="sobre" hidden>
       <h2>Sobre a crew</h2>
-      <img class="mascote" src="assets/mascote.png" alt="Mascote da SKTRANKS" width="200" height="200">
-      <p>SKTRANKS é uma família dedicada ao mundo do skate, trazendo vídeos do esporte e da cultura.</p>
+      <div class="egg" tabindex="0" aria-label="Mascote da SKTRANKS">
+        <img class="mascote" src="assets/mascote.png" alt="Mascote da SKTRANKS" width="200" height="200">
+        <svg class="balao" viewBox="0 0 160 120" aria-hidden="true">
+          <path d="M80 4 94 24 122 10 120 34 154 34 132 54 156 74 124 76 130 102 100 88 86 112 72 90 46 104 48 88 14 108 30 76 6 66 30 52 12 28 46 32 48 10 68 26Z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/>
+          <text x="82" y="68" text-anchor="middle">SKATE!</text>
+        </svg>
+      </div>
+      <p>A <strong>SKTRANK'S</strong> é uma crew de skate. Aqui a gente guarda nossos rolês, manobras e quedas.</p>
+      <h3>Skate Run</h3>
+      <p>Toque na tela ou aperte espaço para dar o <b>ollie</b>. No ar, toque de novo para o <b>kickflip</b>. Caia no corrimão para fazer <b>grind</b>.</p>
+      <canvas id="jogo" width="600" height="220" tabindex="0" aria-label="Jogo de skate: espaço ou toque para pular e fazer manobra"></canvas>
     </section>
   </main>
-  <footer>© SKTRANKS</footer>
-  <script src="js/app.js"></script>
+  <footer>© SKTRANK'S <span id="ano"></span> · <a href="privacidade.html">Privacidade</a></footer>
+  <button id="topo" aria-label="Voltar ao topo" title="Voltar ao topo"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg></button>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/jogo.js?v=3"></script>
 </body>
 </html>

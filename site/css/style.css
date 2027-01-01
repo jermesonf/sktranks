@@ -63,3 +63,27 @@ footer { margin-top:48px; padding:16px; border-top:1px solid var(--barra); text-
   .mascote:hover { transform:rotate(12deg) scale(1.05) }
 }
 @media (max-width:480px) { nav { justify-content:center; gap:4px } .yt { margin-left:0 } nav a:not(.icone) { margin-inline:8px; font-size:1.1rem } }
+
+/* Visual: menu fixo, cantos arredondados e sombras */
+nav { position:sticky; top:8px; z-index:5; border-radius:14px; box-shadow:0 4px 14px #0002 }
+.player { border-radius:12px; box-shadow:0 4px 14px #0003 }
+h2 { border-bottom:3px solid #53a100; padding-bottom:4px }
+#busca { border-radius:999px; padding-inline:18px }
+footer a { color:inherit }
+#jogo { width:100%; max-width:600px; height:auto; color:var(--texto); background:var(--barra); border-radius:12px; cursor:pointer; touch-action:manipulation; user-select:none }
+
+/* Botão flutuante de voltar ao topo */
+#topo { position:fixed; z-index:20; right:calc(20px + env(safe-area-inset-right, 0px)); bottom:calc(20px + env(safe-area-inset-bottom, 0px)); display:grid; place-items:center; width:54px; height:54px; padding:0; border:3px solid var(--fundo); border-radius:50%; background:#53a100; color:#fff; box-shadow:0 6px 16px #0006; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(20px) scale(.8); transition:.25s }
+#topo.visivel { opacity:1; visibility:visible; transform:none }
+@media (hover:hover) { #topo.visivel:hover { transform:translateY(-4px) scale(1.08) } }
+
+/* Easter egg: balão de gibi no mascote */
+.egg { position:relative; width:200px; max-width:60%; margin:24px auto 16px; cursor:pointer }
+.egg .mascote { display:block; width:100%; max-width:100% }
+.balao { position:absolute; top:-30px; right:-65px; width:130px; pointer-events:none; opacity:0; transform:scale(0) rotate(-25deg); transform-origin:15% 90%; transition:opacity .15s, transform .35s cubic-bezier(.3,1.8,.5,1) }
+.balao text { font:italic 900 30px Impact, system-ui, sans-serif; fill:#000 }
+.egg:hover .balao, .egg:focus .balao { opacity:1; transform:scale(1) rotate(8deg); animation:grito .25s .35s 3 alternate }
+.egg:hover .mascote, .egg:focus .mascote { transform:rotate(-8deg) scale(1.06) }
+@keyframes grito { to { translate:3px -3px } }
+@media (prefers-reduced-motion:reduce) { .balao { animation:none !important } }
+footer { padding-bottom:84px } /* espaço para o botão flutuante */
